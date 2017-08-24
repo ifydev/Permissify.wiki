@@ -16,7 +16,7 @@ Overrides the default chat handler and allows for customization to player chat v
 
 `/permissify format disable`
 
-Disables the Permissiy chat handler and returns control to the default chat handler
+Disables the Permissify chat handler and returns control to the default chat handler
 
 
 
