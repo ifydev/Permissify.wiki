@@ -16,3 +16,7 @@ To list the permissions on a player, use the command `/permissify player listper
 ## Listing groups that a player is in
 
 To list the groups that a player is in, use the command `/permissify player listgroups [PlayerName]` where `[PlayerName]` is the name of the player who's groups you would like to list.
+
+## Setting main groups
+
+Main groups are the groups that will be visible for chat formatting, if enabled. To set a main group for a player, use `/permissify player setmain [PlayerName] [GroupName]` where `[PlayerName]` is the name of the player to set, and `[GroupName]` is the group to set to.
