@@ -42,7 +42,3 @@ To add a player to a group, all you need is the name of the player, and the grou
 ## Adding permissions to players
 
 If you would like to add a permission to just a player, and not to a group, use: `/permissify player addpermission [permission]`.
-
-## Listing permissions on a players
-
-### TODO: Finish documentation
