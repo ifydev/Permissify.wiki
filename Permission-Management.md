@@ -19,4 +19,4 @@ To list the groups that a player is in, use the command `/permissify player list
 
 ## Setting main groups
 
-Main groups are the groups that will be visible for chat formatting, if enabled. To set a main group for a player, use `/permissify player setmain [PlayerName] [GroupName]` where `[PlayerName]` is the name of the player to set, and `[GroupName]` is the group to set to.
+Main groups are the groups that modules would be using for customization pertaining to the player's groups. To set a main group for a player, use `/permissify player setmain [PlayerName] [GroupName]` where `[PlayerName]` is the name of the player to set, and `[GroupName]` is the group to set to.
