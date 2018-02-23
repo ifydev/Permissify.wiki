@@ -39,6 +39,11 @@ To add a player to a group, all you need is the name of the player, and the grou
 
 `/permissify player addgroup [group]` where `[group]` is the name of the group that you would like to add the player to.
 
-## Adding permissions to players
+## Player permissions
 
-If you would like to add a permission to just a player, and not to a group, use: `/permissify player addpermission [permission]`.
+If you would like to add a permission to just a player, and not to a group, use: `/permissify player addpermission [player]
+ [permission]`.
+
+Likewise, you can remove a permission like this: `/permissify player removepermission [player] [permission]`
+
+And then you can list them: `/permissify player listpermissions [player]`
