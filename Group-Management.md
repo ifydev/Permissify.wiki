@@ -5,11 +5,11 @@ Use `/permissify group list` to list all currently registered groups.
 
 ## Listing permissions on a group
 
-Use `/permissify group listpermissions [group]` to list all permissions on a group.
+Use `/permissify group listpermissions <group>` to list all permissions on a group.
 
 ## Adding permissions to a group
 
-Use `/permissify group addpermission [group] [permissions...]` where `[group]` is the name of the group to add the permissions to, and `[permissions...]` is the permission to add to the group.
+Use `/permissify group addpermission <group> <permissions...>` where `<group>` is the name of the group to add the permissions to, and `<permissions...>` is the list of permissions to add to the group.
 
 ## Removing permissions from a group
 
@@ -25,7 +25,7 @@ The default group is the group that players who have no groups will be put into 
 
 See `Getting the default group` for an explanation for what the default group is.
 
-`/permissify group default [group]` where `[group]` is the group to make the default.
+`/permissify group default <group>` where `<group>` is the group to make the default.
 
 ## Creating a group
 
