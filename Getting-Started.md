@@ -19,6 +19,8 @@ Once you've done that, save the file, start your server up again, and move onto 
 
 *DISCLAIMER* Superadmin is the highest permission in Permissify, and should only be given to trusted players! WE ARE NOT RESPONSIBLE FOR ANY DAMAGES THAT HAPPEN TO YOUR SERVER!
 
-Super admin can only be granted from the console of your server. To do this, type `/permissify superadmin [username]` where `[username]` is the name of the player that you would like to have as superadmin. You can have as many superadmins as you'd like.
+Super admin can only be granted from the console of your server. To do this, type `/permissify superadmin grant <username>` You can have as many superadmins as you'd like.
+
+You may also revoke superadmin with `/permissify superadmin remove <username>`
 
 Once you have a player in the superadmin state, you can start creating groups, and giving permissions.
