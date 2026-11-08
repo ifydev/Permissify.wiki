@@ -1,12 +1,17 @@
+# Permissify v1.1.0
 
-# Welcome to the Permissify Wiki!
+Permissions for Spigot: groups, inheritance, temporary access and rank tracks.
 
-Permissify is a next-generation permission plugin for people.
+Start with [[Getting Started|Getting-Started]], then [[Group Management|Group-Management]] and [[Player Management|Player-Management]].
 
-## Usage
+- [[Permission rules and priority|Permission-Management]]
+- [[Rank tracks|Rank-Tracks]]
+- [[Command permissions|Command-Permissions]]
+- [[Configuration|Configuration]]
+- [[Translations|Translations]]
+- [[Profiles and audit history|Profiles-and-History]]
+- [[Upgrading to v1.1.0|Upgrading-to-v1.1.0]]
 
-Go to the getting started page.
+Use `/permissify help` in game to see commands you can access. `/perm` is an alias. Help and tab completion both respect permissions.
 
-## Developer Documentation
-
-### COMING SOON!
+This documentation describes v1.1.0, targeting Spigot 26.3. The current build does not include a Sponge implementation.

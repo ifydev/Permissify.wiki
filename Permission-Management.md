@@ -1,22 +1,29 @@
+# Permission rules and priority
 
-Permissions are managed with a few basic commands. Let's dive in.
+Rules can allow (`true`), deny (`false`), or be unset. Unsetting removes a direct rule so inheritance or Bukkit defaults can decide.
 
-## Adding permissions to players
+```text
+/permissify player setpermission Innectic example.permission false
+/permissify player check Innectic example.permission
+/permissify player unsetpermission Innectic example.permission
+```
 
-Permissions can be added directly to a player if you don't want to put them onto a group. Using the command `/permissify player addpermission <username> <permissions...>` where `<username>` is the name of the player that you want to add to, and `<permissions...>` is the list of permission you would like to add.
+## Priority
 
-## Removing permissions from players
+1. Direct player rules override group rules.
+2. Between active memberships, higher-weight groups win.
+3. Denial wins equal-weight permission conflicts.
+4. Inside a group, its own rules override inheritance.
+5. Conflicting parents use their weights, with denial winning ties.
 
-Using the command `/permissify player removepermission <username> <permission>` where `<username>` is the name of the player that you want to remove from, and `<permission>` is the permission that you would like to remove.
+Main-group selection is separate: equal-weight memberships choose an alphabetical main group, while a denial from another equal-weight membership can win a particular node.
 
-## Listing permissions on players
+## Explanations
 
-To list the permissions on a player, use the command `/permissify player listpermissions <username>` where `<username>` is the name of the player who's permissions you would like to list. This shows all permissions the player has, whether it's from a group, or on the player.
+`/permissify player check <player> <permission>` shows the winning explicit rule, direct/group source, inheritance path, membership weight, expiry and main group.
 
-## Listing groups that a player is in
+For online players, it also shows Bukkit's actual result. Bukkit permission children, defaults, operator status and other plugins can affect that result. Offline players have no live Bukkit result. No explicit rule does not necessarily mean denied access.
 
-To list the groups that a player is in, use the command `/permissify player listgroups <username>` where `<username>` is the name of the player who's groups you would like to list.
+Permission lists mark denial with a leading minus sign. They show resolved explicit rules, not every permission Bukkit might supply through defaults or children.
 
-## Setting main groups
-
-Main groups are the groups that modules would be using for customization pertaining to the player's groups. To set a main group for a player, use `/permissify player primarygroup <username> [group]` where `<username>` is the name of the player to set, and `[group]` is the group to set to. If the group is not provided, then you will get the current primary group.
+See [[Group Management|Group-Management]] and [[Player Management|Player-Management]] for commands.

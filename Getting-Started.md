@@ -1,26 +1,45 @@
+# Getting started
 
-## Getting started with Permissify
+1. Download `PermissifySpigot.jar` from [Releases](https://github.com/ifydev/Permissify/releases), choosing v1.1.0 when available.
+2. Use Spigot 26.3 and the Java runtime required by that server. Permissify targets Java 25 bytecode.
+3. Put the JAR in your server's `plugins` folder. The API is bundled.
+4. Start the server to generate `plugins/Permissify/config.yml`.
+5. Stop the server before editing storage settings, then restart.
 
-To get started with Permissify, you should start by downloading the latest release of the plugin from [here](https://github.com/Innectic/Permissify/releases). If you're using Spigot, download `PermissifySpigot.jar`.
+SQLite is the default. See [[Configuration]] for MySQL.
 
-Next, put that jar file in your plugins folder and start your server to allow for the default plugin configuration to be generated. Once that's done, shut your server back down, open the configuration file located at `Permissify/config.yml` in the plugins folder.
+## First group
 
-Then, you can move on to Choosing a storage medium
+Run in the server console, without leading slashes:
 
-## Choosing a storage medium
+```text
+permissify group create member Member &f &f f
+permissify group addpermission member example.permission
+permissify group default member
+permissify player addgroup Innectic member
+```
 
-The storage medium that the plugin should be using can be changed by setting the `storage` variable of the config. This defaults to `mysql`, but you can also choose `sqlite` (More options coming soon.). If you choose `mysql`, you'll need to fill out all the fields except for `file` under the `connection` section.
+Replace the player name and permission with your own. Group creation takes a name, display name, prefix, suffix and chat color. Each argument is one word; `&f` can provide a prefix or suffix with no visible text.
 
-If you've chosen `sqlite`, then the only field that you need to fill out is the `file` field. This will be the name of the database that the plugin will generate.
+The default group is assigned when permissions are applied to a player with no active groups.
 
-Once you've done that, save the file, start your server up again, and move onto the next step.
+Player names match exactly, ignoring case. Targets must be online or already known to the server.
 
-## Granting a player super admin, and creating your first group.
+## Administration
 
-*DISCLAIMER* Superadmin is the highest permission in Permissify, and should only be given to trusted players! WE ARE NOT RESPONSIBLE FOR ANY DAMAGES THAT HAPPEN TO YOUR SERVER!
+From the console:
 
-Super admin can only be granted from the console of your server. To do this, type `/permissify superadmin grant <username>` You can have as many superadmins as you'd like.
+```text
+permissify superadmin grant Innectic
+permissify superadmin remove Innectic
+```
 
-You may also revoke superadmin with `/permissify superadmin remove <username>`
+Superadmin bypasses Permissify management-command checks. It does not automatically grant every other plugin's permissions. Give it only to trusted administrators.
 
-Once you have a player in the superadmin state, you can start creating groups, and giving permissions.
+Other players need `permissify.basic` and the specific [[command permission|Command-Permissions]]. RCON requires `allow-rcon: true`.
+
+## Building
+
+Use `./gradlew clean build`, or `gradlew.bat clean build` on Windows. A Java 25 toolchain is configured.
+
+Install `Spigot/build/libs/PermissifySpigot.jar`. The standalone API is `API/build/libs/PermissifyAPI-1.1.0.jar`.

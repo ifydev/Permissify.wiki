@@ -1,34 +1,34 @@
+# Player management
 
-## Adding permissions to a player
+Player names come first and match exactly, ignoring case. Targets must be online or known to the server.
 
-Permissions can be added directly to the player instead of assigning them to a group. To do so, use this command: `/permissify player addpermission [player] [permission]` where `[player]` is the name of the player to add to, and `[permission]` is the permission to add.
+| Command | Purpose |
+| --- | --- |
+| `/permissify player addgroup <player> <group> [seconds]` | Permanent or temporary membership |
+| `/permissify player removegroup <player> <group>` | Remove membership |
+| `/permissify player listgroups <player>` | List active memberships |
+| `/permissify player addpermission <player> <permission> [seconds]` | Add an allow rule |
+| `/permissify player setpermission <player> <permission> <true\|false> [seconds]` | Set or replace an allow/deny rule |
+| `/permissify player unsetpermission <player> <permission>` | Remove a direct rule |
+| `/permissify player listpermissions <player>` | List resolved explicit rules |
+| `/permissify player check <player> <permission>` | Explain a rule and show main group |
+| `/permissify player promote <player> <track>` | Advance on a track |
+| `/permissify player demote <player> <track>` | Move back on a track |
 
-## Removing permissions from a player
+`removepermission` aliases `unsetpermission`; `listgroup` aliases `listgroups`. See [[Command Permissions|Command-Permissions]].
 
-To remove player-specific permissions, use this command: `/permissify player removepermission [player] [permission]` where `[player]` is the player to remove from, and `[permission]` is the permission to remove.
+## Temporary access
 
-## Getting permissions on a player
+```text
+/permissify player addgroup Innectic VIP 2592000
+/permissify player addpermission Innectic example.permission 3600
+/permissify player setpermission Innectic example.permission false 60
+```
 
-Getting permissions returns all permissions, meaning that group permissions and player permissions are all shown here. (This might be changing in the future...). Use this command to list: `/permissify player listpermissions [player]` where `[player]` is the player to list.
+Durations are positive integer seconds. Omit the duration for permanent access. `setpermission` replaces an existing direct rule; `addpermission` rejects an existing direct rule.
 
-## Setting a player to superadmin
+Deadlines count time offline and time with the server stopped. Overdue entries are removed on startup; while running, expiry is checked every second. Affected players' permissions and command lists are refreshed.
 
-**WARNING** SUPERADMIN IS THE HIGHEST ROLE IN PERMISSIFY AND SHOULD ONLY BE GIVEN TO YOUR MOST TRUSTED ADMINS! WE ARE NOT RESPONSIBLE FOR ANY DAMAGES TO YOUR SERVER!
+Cache reloads, rank moves and profiles retain deadlines. To make an active temporary group membership permanent, remove it and re-add without a duration.
 
-`/permissify superadmin [player]` where `[player]` is the player you would like to be a super admin.
-
-## Adding a player to a group
-
-To add a player to a group, use this command: `/permissify player addgroup [player] [group]` where `[player]` is the name of the player you would like to add to a group, and `[group]` is the group to add to.
-
-## Removing a player from a group
-
-To remove a player from a group, use this command: `/permissify player removegroup [player] [group]` where `[player]` is the name of the player you would like to remove from a group, and `[group]` is the group to remove the player from.
-
-## Listing groups a player is in
-
-To list all group a player is in, use the following command: `/permissify player listgroups [player]` where `[player]` is the player who's groups to list.
-
-## Setting the main group of a player
-
-The main group is the group that will be displayed in formatted messages. To set a player's default group, use this command: `/permissify player setmain [player] [group]` where `[player]` is the player who's main group to set, and `[group]` is the new main group.
+Main groups use [[weights|Group-Management]], not `primarygroup` or `setmain`. Console-only superadmin commands are documented in [[Getting Started|Getting-Started]].

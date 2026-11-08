@@ -1,42 +1,51 @@
+# Group management
 
-## List all groups
+Commands require `permissify.basic` and their [[specific permission|Command-Permissions]], or superadmin access.
 
-Use `/permissify group list` to list all currently registered groups.
+| Command | Purpose |
+| --- | --- |
+| `/permissify group create <name> <display_name> <prefix> <suffix> <chat_color>` | Create a group |
+| `/permissify group list` | List groups |
+| `/permissify group remove <group>` | Delete a group |
+| `/permissify group addpermission <group> <permissions...>` | Add allow rules |
+| `/permissify group setpermission <group> <permission> <true\|false>` | Set or replace an allow/deny rule |
+| `/permissify group unsetpermission <group> <permissions...>` | Remove direct rules |
+| `/permissify group listpermissions <group>` | List effective rules |
+| `/permissify group default [group]` | Show or set the default group |
+| `/permissify group weight <group> [weight]` | Show or set an integer weight |
+| `/permissify group inherit <parent> <child>` | Child inherits parent |
+| `/permissify group uninherit <parent> <child>` | Remove a direct inheritance link |
 
-## Listing permissions on a group
+`add` aliases `create`, `delete` aliases `remove`, and `removepermission` aliases `unsetpermission`. Permission lists mark denials with `-`.
 
-Use `/permissify group listpermissions <group>` to list all permissions on a group.
+Deleting a group removes its rules, memberships, inheritance links and track entries.
 
-## Adding permissions to a group
+## Inheritance
 
-Use `/permissify group addpermission <group> <permissions...>` where `<group>` is the name of the group to add the permissions to, and `<permissions...>` is the list of permissions to add to the group.
+Create A and B first:
 
-## Removing permissions from a group
+```text
+/permissify group addpermission A mine.a.access
+/permissify group addpermission B mine.b.access
+/permissify group inherit A B
+/permissify player addgroup Innectic B
+```
 
-Use `/permissify group removepermission [group] [permissions...]` where `[group]` is the name of the group to remove permissions from, and `[permissions...]` is the permission to remove from the group.
+B grants both nodes. Changes to A apply to descendants immediately. Players do not need membership in A.
 
-## Getting the default group
+Multiple parents and levels are supported. Self-inheritance and cycles are rejected. A group's own rule overrides inheritance. Conflicting parents use their weights, with denial winning equal-weight ties.
 
-The default group is the group that players who have no groups will be put into on login. By default, there isn't one. See `Setting the default group` for how to set one.
+`/permissify group uninherit A B` removes the direct link; another inheritance path can still provide A's rules.
 
-`/permissify group default` will give you the current default group.
+## Weights
 
-## Setting the default group
+```text
+/permissify group weight A 10
+/permissify group weight B 20
+```
 
-See `Getting the default group` for an explanation for what the default group is.
+The highest-weight active membership becomes the main group. Equal weights use alphabetical names, ignoring case. Inherited parents are not separate memberships.
 
-`/permissify group default <group>` where `<group>` is the group to make the default.
+The main group receives the automatic `group.<name>` node, which explicit rules can override. Weights replace manual primary-group selection. The default group still controls assignment for players with no active groups.
 
-## Creating a group
-
-To create a group, You need to decide a few things. The name of the group, the prefix text of the group, the suffix text, and the chat color.
-
-If you would like to omit any of these, set them to `&f`, to just make them default to white.
-
-`/permissify group create [name] [prefix] [suffix] [chatcolor]` will create the group. Once you have created the group, you'll probably want to add permissions to the group. To do so, proceeded to the next section.
-
-## Removing groups
-
-Once you've removed a group, it cannot be recovered. Permissions assigned to the group and removed also.
-
-`/permissify group remove [group]` where `[group]` is the name of the group you want to remove.
+See [[Permission Management|Permission-Management]] and [[Rank Tracks|Rank-Tracks]].
